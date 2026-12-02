@@ -1,124 +1,187 @@
-# Segundo Cérebro: manual de instalação e uso
+# Second Brain: installation and user guide
 
-Um método diário para centralizar tarefas e pendências, organizar tudo pelo PARA (Projetos, Áreas, Recursos, Arquivo) e fechar o dia com um debriefing.
+A daily method to centralize tasks and to-dos, organize everything with PARA (Projects, Areas, Resources, Archive) and close the day with a debrief.
 
-O pacote é composto por três partes:
+The package has three parts:
 
-| Parte | Arquivo | Papel |
+| Part | File | Role |
 |---|---|---|
-| Motor | `skill/SKILL.md` | O método e os passos. Igual para todos. |
-| Config | `config/config.md` | Seus dados: quem você é, áreas, rotinas, IDs, ferramentas. Só seu. |
-| Manual | `README.md` | Este documento. |
+| Engine | `skill/SKILL.md` | The method and the steps. Same for everyone. |
+| Config | `config/config.md` | Your data: who you are, areas, routines, IDs, tools. Yours only. |
+| Guide | `README.md` | This document. |
 
-O produto não guarda nenhum dado seu. Tudo roda no seu assistente (Claude), nas suas ferramentas conectadas.
+The product stores none of your data. Everything runs in your assistant (Claude), on your own connected tools.
 
 ---
 
-## 1. O que você precisa
+## 1. What you need
 
-- Um assistente que aceite skills e conectores (Claude).
-- Um lugar para tarefas e conhecimento. A versão atual usa **Notion** como referência.
-- Opcional: agenda (Google Calendar ou Outlook) e e-mail (Gmail ou Outlook), em modo de leitura.
+- An assistant that supports skills and connectors (Claude).
+- **A Notion account** (required in the current version). See section 1.1.
+- Optional: a calendar (Google Calendar, Outlook or another) and email (Gmail or Outlook), in read mode. If you have more than one calendar, connect all of them: the daily plan reads every one.
 
-## 2. Instalação (10 a 30 minutos)
+### 1.1 Why you need a Notion account
 
-1. **Conecte as ferramentas** no seu assistente: Notion e, se quiser, agenda e e-mail.
-2. **Instale a skill**: carregue `skill/SKILL.md` como uma skill chamada `second-brain`.
-3. **Crie sua config**: copie `config/config.template.md` para `config/config.md`. Há duas formas de preencher:
-   - Manual: edite o arquivo.
-   - Guiada (recomendada): peça "faça o onboarding do segundo cérebro". A skill entrevista você e monta a config.
-4. **Crie os bancos no Notion**: Tarefas, Projetos e Recursos, com os campos da seção 5. Se você pedir, a skill propõe a criação e só cria depois do seu ok.
-5. **Crie a view Inbox** no banco Tarefas: filtro "Projeto vazio e Área de vida vazia".
-6. **Crie a página Hoje** com a view de tarefas do dia, as atrasadas, o Inbox e um bloco de debriefing.
-7. **Teste**: diga "plano do dia" e depois "debriefing". Se os dois funcionarem, a instalação está pronta.
+Second Brain does not store anything of yours. Your Notion does, and the skill only reads and writes there through the connector. Without a Notion account there is nowhere for the Inbox, tasks, projects, areas, resources and the Journal (the history of each day) to live.
 
-## 3. O método em 5 minutos
+Your data also stays in your own workspace, and you can open, edit and export everything in Notion at any time, without depending on the skill.
+
+Notion is the only adapter ready today. The engine was designed to work with other tools in the future (for example a folder of Markdown files, as in Obsidian), but that does not exist yet.
+
+### 1.2 How to create and connect your Notion account
+
+1. **Create the account** at notion.com (sign up with email, Google or Apple). To start, the free plan usually is enough; paid plans may allow more query volume.
+2. **Create a workspace** for Second Brain (or use one you already have) and a root page, for example "Second Brain".
+3. **Connect Notion to Claude**: in Claude's connector settings, choose Notion and authorize access. When Notion asks which pages to share, select the root page (pages inside it inherit the access).
+4. **Check the connection**: ask Claude "search for the Second Brain page in Notion". If it finds it, you are ready.
+5. Follow the installation below. The databases (Tasks, Projects, Areas, Resources and Journal) are created inside that root page, and the skill proposes creating them if you ask.
+
+Be careful: share only what Second Brain needs. What is not shared with the connection, the skill cannot see.
+
+## 2. Installation (10 to 30 minutes)
+
+There are two ways to install. Option A is the quickest.
+
+### Option A: let Claude install it from the downloaded folder
+
+1. Download or clone this repository from GitHub to your computer.
+2. Connect Notion to Claude (section 1.2).
+3. Open a new conversation in the Claude desktop app and give it access to the downloaded `second-brain` folder.
+4. Say: "install the second brain from this folder". Claude reads the `README.md` and `skill/SKILL.md`, shows you the skill to save, and when you accept it starts the onboarding (the first question is the language) and builds your `config.md`.
+5. Approve the creation of the databases in Notion when Claude proposes it, and run the test in step 7 of the manual method below.
+
+Note: Claude only does what you approve, and the skill is only installed after you save it. Depending on your app version, folder access may not be available; in that case use Option B.
+
+### Option B: manual installation
+
+1. **Connect your tools** in your assistant: Notion (section 1.2) and, if you want, calendar and email.
+2. **Install the skill**: load `skill/SKILL.md` as a skill named `second-brain`.
+3. **Create your config**: copy `config/config.template.md` to `config/config.md`. There are two ways to fill it in:
+   - Manual: edit the file.
+   - Guided (recommended): say "run the second brain onboarding". The skill interviews you and builds the config. **The first question is the language** you want to use to record everything (task titles, Journal entries, notes, database names) and the language you want to talk in. They can be different.
+4. **Create the databases in Notion**: Tasks, Projects, Areas, Resources and Journal, with the fields in section 5. If you ask, the skill proposes creating them, named in your recording language, and only creates them after your ok.
+5. **Create the Inbox view** in the Tasks database: filter "Project is empty and Life area is empty".
+6. **Create the Today page** with a view of today's tasks, the overdue ones, the Inbox and the day's Journal entry (a view filtered by Date is today).
+7. **Test**: say "daily plan" and then "debrief". If both work, the installation is ready.
+
+## 3. The method in 5 minutes
 
 ### PARA
 
-- **Projeto**: resultado com **critério de fim** e próxima ação. Você se comprometeu a fazer agora. Ex.: "Publicar a POC no portfólio".
-- **Área**: responsabilidade contínua, sem fim, com padrão a manter. Ex.: Finanças, Fé, um produto em operação.
-- **Recurso**: consulta. Não pede ação agora. Ex.: notas de estudo, referências.
-- **Arquivo**: o que ficou inativo ou concluído. Nunca se apaga, só se arquiva.
-- **Algum dia / talvez**: ideias sem compromisso. Ficam guardadas sem poluir os projetos.
+- **Project**: an outcome with a **completion criterion** and a next action. You committed to do it now. Example: "Publish the POC on the portfolio".
+- **Area**: an ongoing responsibility, with no end and a standard to maintain. Example: Finances, Faith, a product in operation.
+- **Resource**: reference. Asks for no action now. Example: study notes, references.
+- **Archive**: what went inactive or finished. Never delete, only archive.
+- **Someday / maybe**: ideas with no commitment. They are kept without cluttering your projects (a Project with Status "Someday").
 
-### Duas coisas diferentes
+### Two different things
 
-- **Entidade**: onde o trabalho acontece (empresa, cliente).
-- **Área de vida**: a que parte da sua vida o item pertence.
+- **Entity**: where the work happens (company, client).
+- **Life area**: which part of your life the item belongs to.
 
-Uma tarefa tem as duas. Exemplo: entidade "Empresa A", área de vida "Carreira".
+A task has both. Example: entity "Company A", life area "Career".
 
-### Teste do Projeto
+### The Project test
 
-Pergunte: **"Eu me comprometi a fazer isso agora? Sei dizer quando termina?"** Se não, não é Projeto.
+Ask: **"Did I commit to do this now? Can I say when it ends?"** If not, it is not a Project.
 
-### O ciclo
+### The cycle
 
-1. **Captura**: tudo que surge vai para o Inbox, sem classificar.
-2. **Plano do dia**: de manhã, agenda, Top 3, rotinas e atrasadas.
-3. **Debriefing**: no fim do dia, o que foi feito, o que ficou, classificar o Inbox, Top 3 de amanhã.
-4. **Revisão semanal**: projetos parados, planejados prontos para começar, áreas sem uso.
+1. **Capture**: everything that comes up goes to the Inbox, unclassified.
+2. **Daily plan**: in the morning, a short conversation, calendar, Top 3, routines and overdue items.
+3. **Debrief**: at the end of the day (or the next day), what was done, what was left, classify the Inbox, Top 3 for tomorrow and an end-of-day conversation.
+4. **Weekly review**: stalled projects, planned projects ready to start, unused areas, the week's learning and a check of your calendars.
 
-## 4. Uso diário
+## 4. Daily use
 
-Frases que a skill entende:
+Phrases the skill understands (the ones in your config count; these are the defaults):
 
-| Você diz | Acontece |
+| You say | What happens |
 |---|---|
-| "plano do dia" | agenda, Top 3, rotinas e atrasadas, em uma tela curta |
-| "anota: ligar para o banco" | cria a tarefa no Inbox, sem classificar |
-| "classifica meu inbox" | propõe Projeto, Área, Recurso ou Arquivo, com o motivo, e aplica o que você confirmar |
-| "debriefing" | feito, ficou, Inbox, Top 3 de amanhã e no máximo 2 perguntas de aprendizado |
-| "revisão semanal" | projetos sem avanço, planejados prontos, áreas vazias |
+| "daily plan", "good morning", "time to work" | a short opening conversation, calendar, Top 3, routines and overdue items |
+| "note: call the bank" | creates the task in the Inbox, unclassified |
+| "sort my inbox" | proposes Project, Area, Resource or Archive, with the reason, and applies what you confirm |
+| "debrief", "time to debrief", "yesterday debrief" | done, left over, Inbox, Top 3 for tomorrow and the end-of-day conversation |
+| "weekly review" | projects with no progress, planned ones ready, empty areas, the week's learning |
 
-Dicas:
-- Defina o **Top 3** no debriefing. De manhã, você só confirma.
-- Se um projeto não tem critério de fim, escreva um antes de ativá-lo. Isso evita projeto infinito.
-- Rotinas fixas entram no plano do dia sozinhas, a partir da config.
+### Rules the skill follows
 
-## 5. Esquema dos bancos
+- **A suggestion is not a record.** What the skill proposes (Top 3, "what must have happened") is marked as a suggestion and is only saved after your ok. It never fills in "Done" or "Personal notes" by deduction.
+- **It confirms the day before writing.** In the debrief it says the date out loud ("debrief for yesterday, Tuesday, 12/01"). If weekdays are missing a Journal entry, it tells you and offers to do them. Weekends are optional.
+- **An item that does not move needs a decision.** If the same item sits in the Top 3 or in "Left over" for 3 days in a row, the skill asks: change the time, split it into parts, or drop it?
+- **The end-of-day conversation is one block.** The questions come together; a "nothing" counts for all of them. You can answer little by little. The debrief only closes when you say "you can close it".
+- **An unanswered plan does not disappear.** If the morning plan went unanswered, at the next debrief the skill creates the day's entry with the plan marked "proposed, unconfirmed" and asks what happened.
 
-**Tarefas**: Nome, Status (A fazer, Fazendo, Esperando, Feito), Prazo, Entidade (opcional), Área de vida (opcional), Projeto (relação), Horas (opcional), Notas.
+Tips:
+- Set the **Top 3** in the debrief. In the morning, you only confirm.
+- If a project has no completion criterion, write one before activating it. This avoids endless projects.
+- Fixed routines enter the daily plan on their own, from the config.
 
-**Projetos**: Nome, Tipo (Projeto ou Área), Status (Planejado, Ativo, Pausado, Concluído, Arquivado), Critério de fim, Entidade, Área de vida, Tarefas (relação).
+## 5. Database schema
 
-**Recursos**: Nome, Status (Ativo, Arquivado), Tags, Área de vida, Projeto (relação), Link, Notas.
+The names below are the English defaults. If you chose another recording language, the skill creates the equivalent names in that language and records the mapping in the config (`notion.property_map`).
 
-Se o seu Notion já tem bancos parecidos, não precisa recriar: informe na config qual propriedade corresponde a qual campo (veja o exemplo em `config.rodrigo.md`, seção "notion").
+**Tasks**: Name, Status (To do, Doing, Waiting, Done), Due date, Entity (optional), Life area (optional), Project (relation), Hours (optional), Notes.
 
-## 6. Perfil que aprende
+**Areas**: Name, Status (Active, Paused, Archived), Standard to maintain, Entity, Life area, Notes, Projects and Resources (relations).
 
-O arquivo de config tem a seção `perfil_vivo`. No debriefing, a skill pode fazer até duas perguntas para melhorar o sistema.
+**Projects**: Name, Responsible area (relation to Areas), Status (Someday, Planned, Active, Paused, Completed, Archived), Completion criterion, Entity, Life area, Tasks (relation).
 
-Regras:
-- Só entra no perfil o que você **disse ou confirmou**.
-- Nada é deduzido ou inferido.
-- Você pode pedir para ver, corrigir ou apagar qualquer linha.
+**Resources**: Name, Status (Active, Archived), Tags, Life area, Responsible area (relation), Project (relation), Link, Notes.
 
-## 7. Segurança e privacidade
+**Journal**: Name (YYYY-MM-DD), Date, Top 3 today, Top 3 tomorrow, Learning. One record per day, with the sections Daily plan and Daily wrap-up in the page body (personal notes go in the wrap-up). The Today page shows the day's entry through a linked view (filter: Date is today).
 
-- Nada é enviado a terceiros pelo pacote. Os dados ficam no seu assistente e nas suas ferramentas.
-- **Leitura por padrão** em e-mail e agenda. Envio de e-mail, aceite de convite e exclusão só com seu ok.
-- Use `somente_leitura` e `nao_tocar` na config para proteger áreas (por exemplo, o workspace do seu empregador ou finanças pessoais).
-- Não publique o seu `config.md`. Ele tem seus dados. Só `config.template.md` é compartilhável.
-- Nunca guarde senhas, números de cartão ou documentos na config.
+**Learning** is filled in when you state a lesson or decide to change a routine, and at the weekly review.
 
-## 8. Problemas comuns
+If your Notion already has similar databases, you do not need to recreate them: tell the config which property matches which field (see the "notion" section of your `config.md`).
 
-| Sintoma | Causa provável | Solução |
+## 6. Tone and personality
+
+- **Human check-in.** The `checkin` section of the config holds the questions that open the daily plan (how was the night, any worries, any task off the radar) and the end-of-day ones (a personal note, how you are, planning to keep). The skill picks up to 3 at a time, in a conversational tone. Whatever you want to keep goes to the Personal notes section of the Journal, in your own words.
+- **Retro touch (optional).** With `catchphrases: true` in the `personality` section, the skill may drop short lines from 80s and 90s movies and cartoons in the status text while it works. Never in the final reply and never on delicate subjects. It is off by default.
+- **Style.** `style_rules` in the config (for example, characters to avoid) applies to everything the skill writes.
+
+## 7. A profile that learns
+
+The config file has a `living_profile` section. In the debrief, the skill may ask up to two questions to improve the system.
+
+Rules:
+- Only what you **said or confirmed** goes into the profile.
+- Nothing is deduced or inferred.
+- You can ask to see, correct or delete any line.
+
+## 8. Security and privacy
+
+- The package sends nothing to third parties. Your data stays in your assistant and your tools.
+- **Read by default** for email and calendar. Sending email, accepting an invite and deleting only happen with your ok.
+- Use `read_only` and `do_not_touch` in the config to protect areas (for example, your employer's workspace or personal finances).
+- Do not publish your `config.md`. It has your data. Only `config.template.md` is shareable. The repository's `.gitignore` already keeps personal configs out.
+- Never store passwords, card numbers or documents in the config.
+
+## 9. Maintaining the skill
+
+- **Single source.** This repository is the reference for the skill and the template. If you change the method, change it here first and then update the skill installed in your assistant. In the weekly review, the skill checks that the installed one still matches the repository and warns you if it diverges.
+- **Your config** stays out of the repository. Keep a private copy somewhere else.
+- **History.** Use small commits with short messages (for example, "debrief: only closes on you can close it").
+
+## 10. Common problems
+
+| Symptom | Likely cause | Fix |
 |---|---|---|
-| A skill pede onboarding de novo | config ausente ou campo obrigatório vazio | complete nome, idioma, fuso e áreas de vida |
-| Não encontra o banco Tarefas | ID errado na config | recoloque o `collection://` do banco |
-| Cria tarefa sem Área | é o comportamento do Inbox | classifique no debriefing |
-| Plano do dia vem sem agenda | agenda não conectada | conecte o Google Calendar ou Outlook |
-| Projetos demais na lista | itens que são Áreas marcados como Projeto | mude o Tipo para Área ou use Algum dia / talvez |
+| The skill asks for onboarding again | config missing or a required field empty | fill in name, language, recording language, time zone and life areas |
+| It cannot find the Tasks database | wrong ID in the config | paste the `collection://` of the database again |
+| It creates a task with no Area | that is Inbox behavior | classify it in the debrief |
+| The daily plan has no calendar | calendar not connected | connect Google Calendar or Outlook |
+| An appointment does not show up | it is in another calendar | connect the missing calendar; the skill warns when something you mentioned does not appear |
+| Too many projects in the list | items that are Areas marked as Projects | move the item to the Areas database or use Someday / maybe |
+| A new command is not recognized | the phrase is not in the config `commands` section | add the phrase to the config and save the skill again |
+| Records come out in the wrong language | `recording_language` empty or wrong | set `recording_language` in the config |
 
-## 9. Evolução
+## 11. Roadmap
 
-Esta é a versão 0.1, em teste de uso pessoal. Próximos passos previstos:
-- Conferir, depois de 2 a 4 semanas de uso, quais campos e perguntas realmente são usados.
-- Adicionar adaptadores para outras ferramentas de tarefas.
-- Empacotar para distribuição, com onboarding guiado.
+Version 0.2, in personal-use testing. Planned next steps:
+- After 2 to 4 weeks of use, check which fields and questions are really used.
+- Add adapters for other task tools (for example a folder of Markdown files for Obsidian).
+- Package for distribution, with guided onboarding.
 
-Versão do documento: 0.1 (2026-11-04)
+Document version: 0.2 (2026-12-02)

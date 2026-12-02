@@ -1,0 +1,141 @@
+# Second Brain configuration (template)
+
+Copy this file to `config.md`, fill it in and keep it where only you can access it.
+This template is generic. Your personal data lives only in your own `config.md`.
+
+Fields marked (required) must be filled in for the engine to work.
+The others can stay empty.
+
+The easiest way to fill it in is the guided onboarding: ask "run the second brain onboarding" and the skill interviews you and builds the file.
+
+---
+
+## profile
+
+- name: (required) how the person wants to be called
+- language: (required) the language the assistant talks in, e.g. en-US
+- recording_language: (required) the language used to record everything in your tools (task titles, Journal entries, notes, database and property names), e.g. en-US. Can differ from `language`. If empty, `language` is used.
+- timezone: (required) e.g. America/New_York
+- what_you_do: one or two lines about work and fronts
+- tone: e.g. direct and short; informal
+
+## style_rules
+
+Writing instructions the engine must always follow.
+- (example) never use em dashes; use a hyphen, comma or colon
+- (example) short answers, with lists when there are more than three items
+
+## entities
+
+Where the work happens (companies, clients, own projects). Optional.
+- name: (example) Company A
+  - note: (example) main client
+
+## life_areas
+
+The ongoing responsibilities you want to track. (required, at least 3)
+- Finances
+- Health
+- Family
+- Career
+- (add or remove)
+
+## fixed_routines
+
+Tasks that repeat. The engine includes them in the daily plan.
+- name: (example) Review and answer emails
+  - frequency: daily | weekdays | weekly:mon | monthly:day-1
+  - time: (example) 08:30
+  - life_area: (example) Career
+
+## schedule
+
+- daily_plan: (example) 07:30
+- debrief: (example) 6:00 PM
+- weekly_review: (example) Friday 5:00 PM
+- time_tracking: false
+
+## personality
+
+- catchphrases: false
+  - note: optional. When true, while reading or writing in Notion the assistant may show a short line from an 80s or 90s movie or cartoon in the status text shown while it works, adapted to the context. It never appears in the final reply, at most one per reply, and never on delicate subjects.
+
+## checkin
+
+Human questions that go with the daily plan and the debrief, in addition to the questions about tasks and calendar. The engine picks up to 3 at a time and may vary the wording.
+- daily_plan:
+  - "How was your night?"
+  - "Anything on your mind today?"
+  - "Any out-of-scope task that deserves attention?"
+- debrief:
+  - "Any personal note to keep from today?"
+  - "How are you feeling today?"
+  - "Any relevant planning to note?"
+- where_to_save: Personal notes section of the day's Journal entry (the person's own words)
+
+## commands
+
+Phrases that call each mode. The skill understands all of the ones listed, in any language.
+- daily_plan: (example) "daily plan", "good morning", "time to plan"
+  - section_name: (example) Daily plan
+- capture: (example) "note:", "capture:", "add to inbox:"
+- classify: (example) "sort my inbox"
+- debrief: (example) "debrief", "time to debrief", "wrap up my day", "yesterday debrief"
+  - section_name: (example) Daily wrap-up
+- weekly_review: (example) "weekly review"
+
+## capabilities
+
+Which tool serves each capability. Leave empty what you do not use.
+- tasks: (example) notion
+- projects: (example) notion
+- areas: (example) notion
+- resources: (example) notion
+- calendar: (example) google_calendar
+- email: (example) gmail
+- knowledge: (example) notion
+
+## notion
+
+Fill in if you use Notion. IDs come from the URL or from reading the databases.
+- tasks_data_source: collection://...
+- projects_data_source: collection://...
+- areas_data_source: collection://...
+- resources_data_source: collection://...
+- home_page: (page id)
+- today_page: (page id)
+- journal_data_source: collection://... (database with one record per day)
+- debrief_location: where to log the plan and the debrief (recommended: one record per day in the Journal database)
+- property_map: only needed if your databases use other names than the English defaults in the skill (section 8). Example: Tasks "Due date" = "Prazo".
+
+## accounts
+
+Identification of the connected accounts, when there is more than one.
+- calendar: (example) main account
+- email: (example) main account
+
+## write_allowed
+
+Where the engine may create and change things.
+- (example) Tasks, Projects, Areas, Resources and Journal databases
+- (example) Today page
+
+## read_only
+
+Where the engine only reads.
+- (example) company X workspace
+
+## do_not_touch
+
+What the engine must never read or change.
+- (example) personal finance folder
+
+## someday_maybe
+
+How to keep ideas with no commitment.
+- where: (example) Projects with Status "Someday"
+
+## living_profile
+
+Facts the person confirmed in the debrief. The engine only adds here what was said or confirmed, with the date.
+- (empty at the start)
