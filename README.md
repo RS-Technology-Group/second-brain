@@ -68,6 +68,8 @@ Note: Claude only does what you approve, and the skill is only installed after y
 
 ### PARA
 
+PARA is a method created by Tiago Forte (see his book *Building a Second Brain*). This project is an independent adaptation and is not affiliated with or endorsed by him.
+
 - **Project**: an outcome with a **completion criterion** and a next action. You committed to do it now. Example: "Publish the POC on the portfolio".
 - **Area**: an ongoing responsibility, with no end and a standard to maintain. Example: Finances, Faith, a product in operation.
 - **Resource**: reference. Asks for no action now. Example: study notes, references.
