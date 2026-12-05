@@ -140,7 +140,7 @@ If your Notion already has similar databases, you do not need to recreate them: 
 ## 6. Tone and personality
 
 - **Human check-in.** The `checkin` section of the config holds the questions that open the daily plan (how was the night, any worries, any task off the radar) and the end-of-day ones (a personal note, how you are, planning to keep). The skill picks up to 3 at a time, in a conversational tone. Whatever you want to keep goes to the Personal notes section of the Journal, in your own words.
-- **Retro touch (optional).** With `catchphrases: true` in the `personality` section, the skill may drop short lines from 80s and 90s movies and cartoons in the status text while it works. Never in the final reply and never on delicate subjects. It is off by default.
+- **Retro touch (optional).** With `catchphrases: true` in the `personality` section, before reading or writing the skill shows one short line in italics with a quote from an 80s or 90s movie or cartoon, ending with an emoji (for example: *Rewinding the tape before returning it to the video store... ⏪*), and repeats it in the status text while it works. Never in the final reply and never on delicate subjects. It is off by default.
 - **Style.** `style_rules` in the config (for example, characters to avoid) applies to everything the skill writes.
 
 ## 7. A profile that learns
@@ -186,4 +186,4 @@ Version 0.2, in personal-use testing. Planned next steps:
 - Add adapters for other task tools (for example a folder of Markdown files for Obsidian).
 - Package for distribution, with guided onboarding.
 
-Document version: 0.2 (2026-12-02)
+Document version: 0.2 (2026-12-04)

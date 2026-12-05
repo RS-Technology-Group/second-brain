@@ -58,7 +58,7 @@ Tasks that repeat. The engine includes them in the daily plan.
 ## personality
 
 - catchphrases: false
-  - note: optional. When true, while reading or writing in Notion the assistant may show a short line from an 80s or 90s movie or cartoon in the status text shown while it works, adapted to the context. It never appears in the final reply, at most one per reply, and never on delicate subjects.
+  - note: optional. When true, before reading or writing (Notion, calendar) the assistant shows one short line in italics with a quote from an 80s or 90s movie or cartoon, adapted to what it is about to do and ending with an emoji. Example: *Rewinding the tape before returning it to the video store... ⏪*. The same line is used in the status text while it works. The line stands alone before the tools run and never appears in the final reply. One per reply, only when reading or writing, never on delicate subjects. Vary the lines.
 
 ## checkin
 
