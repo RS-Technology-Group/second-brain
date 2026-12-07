@@ -117,6 +117,8 @@ Interview in short blocks (one question at a time, at most four per message):
 
 Then build the config from the template, show it to the person and only save it after their ok. Next, check whether the databases exist (Tasks, Projects, Areas, Resources, Journal). If they are missing, propose creating them with the schema in section 8, with names in the recording language, and create them only after confirmation.
 
+After the databases exist, propose creating the **Start here page** (section 8.1) and short descriptions for each database, and create them only after confirmation. Save the page id as `notion.start_here_page` in the config. If the person already has such a page, do not overwrite it: offer to add the missing parts.
+
 ## 7. Capabilities and adapters
 
 The engine thinks in capabilities. Each one is served by a tool chosen in the config.
@@ -146,6 +148,29 @@ Notion adapter (reference): use Notion's search and fetch to locate databases, t
 **Journal:** one record per day. Name (YYYY-MM-DD), Date, Top 3 today, Top 3 tomorrow, Learning. The page body has the sections Daily plan and Daily wrap-up.
 
 The Inbox is a **view**, not a database: tasks with no Project and no Life area.
+
+### 8.1 The Start here page and database descriptions
+
+So the person (and anyone they share the workspace with) understands the system from inside Notion, onboarding creates, in the recording language and after confirmation:
+
+**A page called "Start here"** (translated into the recording language), at the root of the workspace, with these sections, in plain and short language:
+1. **What this is.** A daily second brain: everything you need to do or remember goes to one place, and you close each day with a short debrief.
+2. **What PARA means.**
+   - Project: an outcome with a completion criterion and a next action, committed to now.
+   - Area: an ongoing responsibility with a standard to maintain and no end.
+   - Resource: reference material, no action now.
+   - Archive: what went inactive or finished (never deleted).
+   - Someday / maybe: ideas with no commitment (a Project with Status "Someday").
+   Include the Project test: "Did I commit to do this now? Can I say when it ends?" If not, it is not a Project.
+3. **Two different things.** Entity (where the work happens) and Life area (which part of life it belongs to). A task can have both.
+4. **The daily cycle.** Capture (everything goes to the Inbox, unclassified), Daily plan in the morning, Debrief at the end of the day, Weekly review.
+5. **What to say.** The phrases from the config `commands` (for example "daily plan", "note: ...", "sort my inbox", "debrief", "weekly review").
+6. **Where things are.** Links to the Tasks, Projects, Areas, Resources and Journal databases and to the Today page.
+7. **Credit.** PARA is a method created by Tiago Forte (see his book Building a Second Brain). This setup is an independent adaptation and is not affiliated with or endorsed by him.
+
+**A short description on each database**, in one or two lines, saying what goes there and the rule that matters (for example Projects: "Only outcomes with a completion criterion. Ideas with no commitment use Status Someday.").
+
+Keep the page short (one screen per section at most). The page holds no personal data and is never rewritten without the person's ok; when the person changes the method, offer to update it.
 
 ## 9. Response format
 

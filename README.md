@@ -48,7 +48,7 @@ There are two ways to install. Option A is the quickest.
 2. Connect Notion to Claude (section 1.2).
 3. Open a new conversation in the Claude desktop app and give it access to the downloaded `second-brain` folder.
 4. Say: "install the second brain from this folder". Claude reads the `README.md` and `skill/SKILL.md`, shows you the skill to save, and when you accept it starts the onboarding (the first question is the language) and builds your `config.md`.
-5. Approve the creation of the databases in Notion when Claude proposes it, and run the test in step 7 of the manual method below.
+5. Approve the creation of the databases and of the **Start here** page in Notion when Claude proposes them, and run the test in step 7 of the manual method below.
 
 Note: Claude only does what you approve, and the skill is only installed after you save it. Depending on your app version, folder access may not be available; in that case use Option B.
 
@@ -62,6 +62,7 @@ Note: Claude only does what you approve, and the skill is only installed after y
 4. **Create the databases in Notion**: Tasks, Projects, Areas, Resources and Journal, with the fields in section 5. If you ask, the skill proposes creating them, named in your recording language, and only creates them after your ok.
 5. **Create the Inbox view** in the Tasks database: filter "Project is empty and Life area is empty".
 6. **Create the Today page** with a view of today's tasks, the overdue ones, the Inbox and the day's Journal entry (a view filtered by Date is today).
+   Onboarding also offers to create a **Start here** page in Notion, in your recording language, that explains PARA, the daily cycle and the phrases the skill understands, plus a short description on each database (see section 5).
 7. **Test**: say "daily plan" and then "debrief". If both work, the installation is ready.
 
 ## 3. The method in 5 minutes
@@ -135,6 +136,8 @@ The names below are the English defaults. If you chose another recording languag
 
 **Learning** is filled in when you state a lesson or decide to change a routine, and at the weekly review.
 
+**Start here page and descriptions.** Onboarding offers to create, after your ok, a short "Start here" page in your recording language and a one or two line description on each database. The page explains what PARA is (Project, Area, Resource, Archive, Someday / maybe), the Project test, the difference between entity and life area, the daily cycle, the phrases the skill understands, and where each database is. It holds no personal data. The skill never rewrites it without asking; if you change the method, it offers to update the page.
+
 If your Notion already has similar databases, you do not need to recreate them: tell the config which property matches which field (see the "notion" section of your `config.md`).
 
 ## 6. Tone and personality
@@ -186,4 +189,4 @@ Version 0.2, in personal-use testing. Planned next steps:
 - Add adapters for other task tools (for example a folder of Markdown files for Obsidian).
 - Package for distribution, with guided onboarding.
 
-Document version: 0.2 (2026-12-04)
+Document version: 0.2 (2026-12-06)

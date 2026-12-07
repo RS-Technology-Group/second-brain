@@ -104,6 +104,7 @@ Fill in if you use Notion. IDs come from the URL or from reading the databases.
 - resources_data_source: collection://...
 - home_page: (page id)
 - today_page: (page id)
+- start_here_page: (page id) the "Start here" page that explains PARA and how to use the system, created in onboarding
 - journal_data_source: collection://... (database with one record per day)
 - debrief_location: where to log the plan and the debrief (recommended: one record per day in the Journal database)
 - property_map: only needed if your databases use other names than the English defaults in the skill (section 8). Example: Tasks "Due date" = "Prazo".
