@@ -68,9 +68,11 @@ Human questions that go with the daily plan and the debrief, in addition to the 
   - "Anything on your mind today?"
   - "Any out-of-scope task that deserves attention?"
 - debrief:
-  - "Any personal note to keep from today?"
-  - "How are you feeling today?"
-  - "Any relevant planning to note?"
+  - "💭 Reflection: how was your day, really? How are you feeling?"
+  - "💡 Planning: any idea or plan on your mind that you want to talk about?"
+  - "📌 To keep: anything important to keep? If it is an action, I will create the task."
+- debrief_format: present the questions as bullets, each starting with the emoji and a label (for example "💭 Reflection: ...").
+- debrief_tone: warm and close, with emojis and open questions, like a friend who follows the day. No dry form, no clinical tone. Acknowledge the answer in one sentence before moving on.
 - where_to_save: Personal notes section of the day's Journal entry (the person's own words)
 
 ## commands
