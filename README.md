@@ -7,7 +7,7 @@ The package has three parts:
 | Part | File | Role |
 |---|---|---|
 | Engine | `skill/SKILL.md` | The method and the steps. Same for everyone. |
-| Config | `config/config.md` | Your data: who you are, areas, routines, IDs, tools. Yours only. |
+| Config | Private Notion page or local `config/config.md` | Your data: who you are, areas, routines, IDs, tools. Yours only. |
 | Guide | `README.md` | This document. |
 
 The product stores none of your data. Everything runs in your assistant (Claude), on your own connected tools.
@@ -40,7 +40,7 @@ Be careful: share only what Second Brain needs. What is not shared with the conn
 
 ## 2. Installation (10 to 30 minutes)
 
-There are two ways to install. Option A is the quickest.
+Choose the installation path that matches your assistant and where you want to keep your configuration.
 
 ### Option A: let Claude install it from the downloaded folder
 
@@ -64,6 +64,15 @@ Note: Claude only does what you approve, and the skill is only installed after y
 6. **Create the Today page** with a view of today's tasks, the overdue ones, the Inbox and the day's Journal entry (a view filtered by Date is today).
    Onboarding also offers to create a **Start here** page in Notion, in your recording language, that explains PARA, the daily cycle and the phrases the skill understands, plus a short description on each database (see section 5).
 7. **Test**: say "daily plan" and then "debrief". If both work, the installation is ready.
+
+### Option C: use GitHub and Notion from a cloud-connected assistant
+
+1. Connect GitHub and Notion to your assistant and verify access to this repository and your personal Notion workspace.
+2. Keep the engine in `skill/SKILL.md` in this repository. In your private assistant or project instructions, tell the assistant to fetch that file from the repository and read your private Notion configuration page before each Second Brain operation.
+3. Create the personal configuration page from `config/config.template.md`, or migrate an existing personal config after reviewing it. Keep its URL in your private instructions. Never commit personal data or the private page URL to this repository.
+4. Test reading the skill and configuration, then run a read-only task query from the device you intend to use. Notion write access is needed for recording plans and debriefs. Connector and instruction availability varies by assistant and device.
+
+Example private instruction: "For Second Brain requests, fetch `skill/SKILL.md` from `OWNER/REPO` using GitHub, then fetch my configuration from `<private Notion page URL>`. Follow the skill with that configuration." If either source is inaccessible, report the problem before proceeding.
 
 ## 3. The method in 5 minutes
 
@@ -165,8 +174,8 @@ Rules:
 
 ## 9. Maintaining the skill
 
-- **Single source.** This repository is the reference for the skill and the template. If you change the method, change it here first and then update the skill installed in your assistant. In the weekly review, the skill checks that the installed one still matches the repository and warns you if it diverges.
-- **Your config** stays out of the repository. Keep a private copy somewhere else.
+- **Single source.** This repository is the reference for the skill and template. Update the skill here first. Cloud-connected assistants can fetch it from GitHub; for installed copies, compare against the repository during the weekly review and update when it changes.
+- **Your config** stays out of the repository. Keep it in a private Notion page or a private local file and use one as the authoritative copy.
 - **History.** Use small commits with short messages (for example, "debrief: only closes on you can close it").
 
 ## 10. Common problems
