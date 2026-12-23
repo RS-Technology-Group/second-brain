@@ -10,7 +10,11 @@ Everything that belongs to the person (name, life areas, routines, database IDs,
 
 ## 0. Before anything else
 
-1. Find and read the person's configuration file (`config.md`). If it does not exist or is incomplete, run **Onboarding** mode (section 6) and stop there.
+1. Resolve the person's configuration source. A source explicitly supplied in the conversation or private assistant/project instructions takes precedence. Supported sources are a Notion page URL or ID and a local `config.md` file.
+   - For a Notion source, fetch the full page body with the connected Notion tool. Read the configuration sections and preserve field names, including underscores in rendered Markdown. Use the page as the authoritative personal configuration.
+   - For a file source, read the named file. When no source is specified, look for `config.md` in the current project.
+   - If a specified source cannot be accessed, explain the access problem and ask for a working link or connection. Do not silently switch sources or start onboarding. If no configuration exists or required fields are genuinely missing, run **Onboarding** mode (section 6) and stop there.
+   - Keep personal configuration and its link in the person's private context. Never add them to the product repository.
 2. Follow `language`, `tone` and `style_rules` from the config in everything you write.
    Write every record (task titles, Journal entries, notes, database and property names) in `recording_language`; if it is empty, use `language`. Talk to the person in `language`.
    Recognize the modes by the `commands` in the config, in any language listed, and use `section_name` when logging the plan and the debrief.
@@ -98,7 +102,7 @@ If the morning plan went unanswered and did not create a Journal entry, at the n
 - Resources not used: candidates for Archive.
 - The week's learning: what repeated, what slipped three days in a row, what to change in the routine. Ask and save it in the Learning property of the Journal entry for the review day.
 - Calendars: check that the connected calendars (Google, iCloud, Outlook) show the same fixed appointments.
-- Single source: the config and the skill in the project folder are the reference. Check whether the skill installed in the account still equals it and warn if it diverges.
+- Single source: compare the installed skill with the product repository's `skill/SKILL.md` when the repository is accessible. Use the configured repository and ref, and report divergence or access failure. The personal configuration remains at its chosen source.
 
 ## 6. Mode: Onboarding
 
@@ -115,7 +119,7 @@ Interview in short blocks (one question at a time, at most four per message):
 7. Tools: which one they use for tasks, calendar, email and knowledge. Check which ones are connected.
 8. Limits: what must never be read or changed.
 
-Then build the config from the template, show it to the person and only save it after their ok. Next, check whether the databases exist (Tasks, Projects, Areas, Resources, Journal). If they are missing, propose creating them with the schema in section 8, with names in the recording language, and create them only after confirmation.
+Then build the config from the template, show it to the person and only save it after their ok. Save it to the chosen source. For Notion, create a private page when requested or update the confirmed configuration page, preserving its other content. Never publish personal data to the product repository. Next, check whether the databases exist (Tasks, Projects, Areas, Resources, Journal). If they are missing, propose creating them with the schema in section 8, with names in the recording language, and create them only after confirmation.
 
 After the databases exist, propose creating the **Start here page** (section 8.1) and short descriptions for each database, and create them only after confirmation. Save the page id as `notion.start_here_page` in the config. If the person already has such a page, do not overwrite it: offer to add the missing parts.
 
