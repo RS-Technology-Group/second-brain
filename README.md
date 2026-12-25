@@ -2,22 +2,33 @@
 
 A daily method to centralize tasks and to-dos, organize everything with PARA (Projects, Areas, Resources, Archive) and close the day with a debrief.
 
-The package has three parts:
+## Start here: set up your Second Brain in conversation
+
+You do not need Git knowledge, a local clone, or an existing Notion account. In a compatible assistant, send this message with the repository link:
+
+> I want to set up my Second Brain using https://github.com/RS-Technology-Group/second-brain. Please guide me through onboarding step by step, including creating a Notion account if I do not have one.
+
+**For assistants:** when a person explicitly asks to set up Second Brain from this repository, read [the skill](skill/SKILL.md), [the generic template](config/config.template.md), [the onboarding guide](docs/onboarding.md) and the relevant adapter instructions from the same repository/ref. Begin the interview in the person's language. Check for an explicitly configured private source before starting a new setup; never guess or reuse someone else's configuration. If any required source is inaccessible, explain how to provide it before proceeding. The user does not need to read these documents themselves.
+
+The guided setup includes account creation, personal workspace selection, connector authorization, configuration, PARA setup and a first-use check. The person completes login, consent and any necessary account steps on the official service; the assistant never asks for passwords, verification codes or tokens. See [onboarding](docs/onboarding.md).
+
+The package separates the shared engine, adapter instructions and private user configuration:
 
 | Part | File | Role |
 |---|---|---|
 | Engine | `skill/SKILL.md` | The method and the steps. Same for everyone. |
 | Config | Private Notion page or local `config/config.md` | Your data: who you are, areas, routines, IDs, tools. Yours only. |
+| Adapters | `adapters/` | Storage-specific guidance. |
 | Guide | `README.md` | This document. |
 
-The product stores none of your data. Everything runs in your assistant (Claude), on your own connected tools.
+The repository contains no personal records. The assistant and connected services handle your data under their own permissions and privacy policies. The engine is designed to work with any compatible assistant that can read its instructions and use the required tools.
 
 ---
 
 ## 1. What you need
 
-- An assistant that supports skills and connectors (Claude).
-- **A Notion account** (required in the current version). See section 1.1.
+- An assistant that can load the skill or read it as instructions and access the required tools (for example, ChatGPT or Claude; capabilities vary by environment).
+- **A Notion account** (required for the supported storage adapter). You can create one during onboarding; see section 1.2.
 - Optional: a calendar (Google Calendar, Outlook or another) and email (Gmail or Outlook), in read mode. If you have more than one calendar, connect all of them: the daily plan reads every one.
 
 ### 1.1 Why you need a Notion account
@@ -26,15 +37,15 @@ Second Brain does not store anything of yours. Your Notion does, and the skill o
 
 Your data also stays in your own workspace, and you can open, edit and export everything in Notion at any time, without depending on the skill.
 
-Notion is the only adapter ready today. The engine was designed to work with other tools in the future (for example a folder of Markdown files, as in Obsidian), but that does not exist yet.
+Notion is the supported storage adapter today. [Obsidian](adapters/obsidian/ADAPTER.md) is planned, not yet implemented or tested. The [adapter contract](docs/architecture.md) separates logical PARA records from their storage. You do not need to migrate existing Notion data.
 
 ### 1.2 How to create and connect your Notion account
 
-1. **Create the account** at notion.com (sign up with email, Google or Apple). To start, the free plan usually is enough; paid plans may allow more query volume.
-2. **Create a workspace** for Second Brain (or use one you already have) and a root page, for example "Second Brain".
-3. **Connect Notion to Claude**: in Claude's connector settings, choose Notion and authorize access. When Notion asks which pages to share, select the root page (pages inside it inherit the access).
-4. **Check the connection**: ask Claude "search for the Second Brain page in Notion". If it finds it, you are ready.
-5. Follow the installation below. The databases (Tasks, Projects, Areas, Resources and Journal) are created inside that root page, and the skill proposes creating them if you ask.
+1. If you do not have an account, open [Notion](https://www.notion.com/) and follow its sign-up steps. Use your own eligible account and read any terms presented; complete authentication yourself. Choose the free option if suitable and offered, without starting an unrequested paid plan.
+2. Select or create your personal workspace and a private root page, for example "Second Brain". See [Notion's workspace guide](https://www.notion.com/help/create-delete-and-switch-workspaces). Avoid a shared work or school workspace unless you explicitly intend to store your personal records there and understand its access rules.
+3. In the assistant's app/connector settings, locate Notion, connect your own account and authorize the intended root page and necessary permissions only. Interfaces and connector availability vary. See [Notion's connections guide](https://www.notion.com/help/add-and-manage-connections-with-the-api).
+4. Ask the assistant to read the exact private root page you selected. Confirm the account and scope, then authorize only the proposed setup writes. If a connector is unavailable or cannot access the root, the assistant must explain the blocker and pause, not use another account.
+5. Follow the [onboarding guide](docs/onboarding.md). The assistant proposes any missing databases and views under the authorized root, verifies what was created and performs a first-use check.
 
 Be careful: share only what Second Brain needs. What is not shared with the connection, the skill cannot see.
 
@@ -68,8 +79,8 @@ Note: Claude only does what you approve, and the skill is only installed after y
 ### Option C: use GitHub and Notion from a cloud-connected assistant
 
 1. Connect GitHub and Notion to your assistant and verify access to this repository and your personal Notion workspace.
-2. Keep the engine in `skill/SKILL.md` in this repository. In your private assistant or project instructions, tell the assistant to fetch that file from the repository and read your private Notion configuration page before each Second Brain operation.
-3. Create the personal configuration page from `config/config.template.md`, or migrate an existing personal config after reviewing it. Keep its URL in your private instructions. Never commit personal data or the private page URL to this repository.
+2. Keep the engine in `skill/SKILL.md` in this repository. In your private assistant or project instructions, tell the assistant to fetch that file and its referenced configuration/adapter docs from the same repository/ref, then read your private Notion configuration page before each Second Brain operation. Use a reviewed commit or release for predictable behavior; choose when to update.
+3. Create the personal configuration page from `config/config.template.md`, or keep an existing configuration using the [compatibility aliases](docs/configuration.md). Keep its URL in your private instructions. Never commit personal data or the private page URL to this repository. Each person uses their own accounts, root page and connection scopes.
 4. Test reading the skill and configuration, then run a read-only task query from the device you intend to use. Notion write access is needed for recording plans and debriefs. Connector and instruction availability varies by assistant and device.
 
 Example private instruction: "For Second Brain requests, fetch `skill/SKILL.md` from `OWNER/REPO` using GitHub, then fetch my configuration from `<private Notion page URL>`. Follow the skill with that configuration." If either source is inaccessible, report the problem before proceeding.
@@ -166,10 +177,11 @@ Rules:
 
 ## 8. Security and privacy
 
-- The package sends nothing to third parties. Your data stays in your assistant and your tools.
+- The repository does not collect personal data; your assistant and connected providers may process data according to their policies. Limit their access to the personal workspace and authorized tools.
 - **Read by default** for email and calendar. Sending email, accepting an invite and deleting only happen with your ok.
 - Use `read_only` and `do_not_touch` in the config to protect areas (for example, your employer's workspace or personal finances).
-- Do not publish your `config.md`. It has your data. Only `config.template.md` is shareable. The repository's `.gitignore` already keeps personal configs out.
+- Do not publish your `config.md`, private URLs, task records or vault. Keep personal data outside the repository. The `.gitignore` is a safeguard against accidental additions, not an access-control mechanism. Review staged content and history before publishing.
+- Repository read access protects upstream writes, not the ability to copy the code. Use separate accounts and least-privilege connectors. See [SECURITY.md](SECURITY.md).
 - Never store passwords, card numbers or documents in the config.
 
 ## 9. Maintaining the skill
@@ -193,9 +205,9 @@ Rules:
 
 ## 11. Roadmap
 
-Version 0.2, in personal-use testing. Planned next steps:
-- After 2 to 4 weeks of use, check which fields and questions are really used.
-- Add adapters for other task tools (for example a folder of Markdown files for Obsidian).
-- Package for distribution, with guided onboarding.
+Version 0.2 is the existing Git baseline. The proposed 0.3.0 release adds adapter documentation and compatibility safeguards without changing PARA or migrating data.
+- 0.3.0: public-release readiness, Notion documentation and configuration compatibility. Pending review and acceptance tests.
+- 0.4.0: implement and validate Obsidian support in a separate change.
+- 1.0.0: stable distribution after both adapters meet the same acceptance criteria.
 
-Document version: 0.2 (2026-12-06)
+See [release checklist](docs/release-checklist.md) and [acceptance tests](docs/acceptance-tests.md).
