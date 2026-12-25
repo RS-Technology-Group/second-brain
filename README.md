@@ -2,6 +2,16 @@
 
 A daily method to centralize tasks and to-dos, organize everything with PARA (Projects, Areas, Resources, Archive) and close the day with a debrief.
 
+## Start here: set up your Second Brain in conversation
+
+You do not need Git knowledge, a local clone, or an existing Notion account. In a compatible assistant, send this message with the repository link:
+
+> I want to set up my Second Brain using https://github.com/RS-Technology-Group/second-brain. Please guide me through onboarding step by step, including creating a Notion account if I do not have one.
+
+**For assistants:** when a person explicitly asks to set up Second Brain from this repository, read [the skill](skill/SKILL.md), [the generic template](config/config.template.md), [the onboarding guide](docs/onboarding.md) and the relevant adapter instructions from the same repository/ref. Begin the interview in the person's language. Check for an explicitly configured private source before starting a new setup; never guess or reuse someone else's configuration. If any required source is inaccessible, explain how to provide it before proceeding. The user does not need to read these documents themselves.
+
+The guided setup includes account creation, personal workspace selection, connector authorization, configuration, PARA setup and a first-use check. The person completes login, consent and any necessary account steps on the official service; the assistant never asks for passwords, verification codes or tokens. See [onboarding](docs/onboarding.md).
+
 The package separates the shared engine, adapter instructions and private user configuration:
 
 | Part | File | Role |
@@ -18,7 +28,7 @@ The repository contains no personal records. The assistant and connected service
 ## 1. What you need
 
 - An assistant that can load the skill or read it as instructions and access the required tools (for example, ChatGPT or Claude; capabilities vary by environment).
-- **A Notion account** (required in the current version). See section 1.1.
+- **A Notion account** (required for the supported storage adapter). You can create one during onboarding; see section 1.2.
 - Optional: a calendar (Google Calendar, Outlook or another) and email (Gmail or Outlook), in read mode. If you have more than one calendar, connect all of them: the daily plan reads every one.
 
 ### 1.1 Why you need a Notion account
@@ -31,11 +41,11 @@ Notion is the supported storage adapter today. [Obsidian](adapters/obsidian/ADAP
 
 ### 1.2 How to create and connect your Notion account
 
-1. **Create the account** at notion.com (sign up with email, Google or Apple). To start, the free plan usually is enough; paid plans may allow more query volume.
-2. **Create a workspace** for Second Brain (or use one you already have) and a root page, for example "Second Brain".
-3. **Connect Notion to Claude**: in Claude's connector settings, choose Notion and authorize access. When Notion asks which pages to share, select the root page (pages inside it inherit the access).
-4. **Check the connection**: ask Claude "search for the Second Brain page in Notion". If it finds it, you are ready.
-5. Follow the installation below. The databases (Tasks, Projects, Areas, Resources and Journal) are created inside that root page, and the skill proposes creating them if you ask.
+1. If you do not have an account, open [Notion](https://www.notion.com/) and follow its sign-up steps. Use your own eligible account and read any terms presented; complete authentication yourself. Choose the free option if suitable and offered, without starting an unrequested paid plan.
+2. Select or create your personal workspace and a private root page, for example "Second Brain". See [Notion's workspace guide](https://www.notion.com/help/create-delete-and-switch-workspaces). Avoid a shared work or school workspace unless you explicitly intend to store your personal records there and understand its access rules.
+3. In the assistant's app/connector settings, locate Notion, connect your own account and authorize the intended root page and necessary permissions only. Interfaces and connector availability vary. See [Notion's connections guide](https://www.notion.com/help/add-and-manage-connections-with-the-api).
+4. Ask the assistant to read the exact private root page you selected. Confirm the account and scope, then authorize only the proposed setup writes. If a connector is unavailable or cannot access the root, the assistant must explain the blocker and pause, not use another account.
+5. Follow the [onboarding guide](docs/onboarding.md). The assistant proposes any missing databases and views under the authorized root, verifies what was created and performs a first-use check.
 
 Be careful: share only what Second Brain needs. What is not shared with the connection, the skill cannot see.
 

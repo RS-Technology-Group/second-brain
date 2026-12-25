@@ -108,7 +108,7 @@ If the morning plan went unanswered and did not create a Journal entry, at the n
 
 ## 6. Mode: Onboarding
 
-When: there is no config, or required fields are missing.
+When: the person explicitly requests first-time setup, no configuration exists, or required fields are genuinely missing. An inaccessible specified configuration is not a new user: follow section 0 and recover access first. If a configuration already exists, offer to complete missing fields or resume setup rather than rebuilding it. For a link-only onboarding request, use the repository's README, template and [onboarding guide](../docs/onboarding.md) at the same ref; ask the user for accessible files if needed.
 
 Interview in short blocks (one question at a time, at most four per message):
 
@@ -118,12 +118,25 @@ Interview in short blocks (one question at a time, at most four per message):
 4. The life areas they want to track.
 5. Fixed routines of the day and the week.
 6. Time of the daily plan and of the debrief.
-7. Tools: ask where they want their Second Brain records stored. Explain that Notion is supported now and Obsidian is planned, not yet available. For Notion, confirm the user's own account and authorized root page. Ask which tools they use for calendar and email, and check which are connected. If the user chooses an unsupported adapter, explain the limitation and stop before creating storage; do not silently pick Notion.
+7. Tools: ask where they want their Second Brain records stored. Explain that Notion is supported now and Obsidian is planned, not yet available. If the user chooses an unsupported adapter, explain the limitation and stop before creating storage; do not silently pick Notion. For Notion, guide the account and connection checkpoint below. Ask which tools they use for calendar and email, and check which are connected. These optional tools must not block setup.
 8. Limits: what must never be read or changed.
+
+### Notion account and connection checkpoint
+
+1. Ask whether the person already has their own Notion account. If not, direct them to https://www.notion.com/ to sign up and choose a suitable free option if offered. Explain the steps in their language, one at a time. The person completes sign-up, eligibility/guardian requirements if applicable, terms, authentication and verification on the official service. Never ask them to paste passwords, verification codes, access tokens or recovery codes into the conversation. No paid plan or account creation on their behalf without explicit authorization.
+2. Ask them to choose an existing personal workspace or create a new one and confirm a private root page, such as Second Brain. Do not use a parent, employer or another person's workspace by default. Guide them to the workspace switcher or official help if necessary.
+3. Guide them to the assistant's connection settings to connect Notion under their own account and authorize only the intended root and necessary permissions. Menus vary by assistant/device. Ask them to confirm completion, then use the connector to fetch the exact root (request its private link if necessary). Verify identity/scope before using it; a connector listed as connected alone is not sufficient. If unavailable, disconnected, denied or pointing to the wrong workspace, pause setup and offer the relevant corrective steps, then retry only after the person confirms. Do not switch accounts or claim success without a successful read.
+4. Ask where the private configuration should live. For cloud use, recommend a private Notion page within the authorized scope. Retain confirmed interview answers within the conversation while the person completes prerequisites; if they return later, confirm what remains pending rather than repeating or fabricating results. Do not write personal data anywhere until the destination and permission are confirmed.
+
+### Configure, provision and verify
 
 Then build the config from the template, show it to the person and only save it after their ok. Do not migrate or overwrite existing personal records as part of onboarding. Save it to the chosen source. For Notion, create a private page when requested or update the confirmed configuration page, preserving its other content. Never publish personal data to the product repository. Next, check whether the databases exist (Tasks, Projects, Areas, Resources, Journal). If they are missing, propose creating them with the schema in section 8, with names in the recording language, and create them only after confirmation.
 
-After the databases exist, propose creating the **Start here page** (section 8.1) and short descriptions for each database, and create them only after confirmation. Save the page id as `notion.start_here_page` in the config. If the person already has such a page, do not overwrite it: offer to add the missing parts.
+After the databases exist, propose creating the **Start here page** (section 8.1), Inbox view, Today page and short descriptions for each database, and create them only after confirmation. Save the verified page/data source identifiers and field mappings in the private config after approval. If the person already has these objects, reuse them rather than overwriting; offer to add only missing parts. Archive remains a status and Someday remains a Project status, not separate duplicate databases. If the connector cannot create a view or linked view, guide the person through the manual step and mark it pending until confirmed. Record actual completed steps; after interruption, discover existing records within the approved root before proposing remaining work.
+
+### First-use check
+
+Read the saved config and query the approved Tasks and Journal sources without writing. Confirm the intended user, workspace and recording language. Offer the first daily plan; if the user wants a write, show the proposed Journal entry and save only after confirmation. Verify the result and explain how to return for capture, debrief and weekly review. Guide the user to keep the repository/ref and their private config link in private persistent assistant/project instructions when supported; recheck access on another device instead of promising automatic synchronization. Mark onboarding complete only when required setup is verified; list any optional or unsupported steps still pending.
 
 ## 7. Capabilities and adapters
 

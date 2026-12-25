@@ -7,6 +7,7 @@
 - Support legacy Portuguese configuration identifiers without rewriting personal data.
 - Improve configuration discovery, permissions and public-release safeguards.
 - Add security reporting guidance and manual acceptance tests.
+- Add conversational bootstrap from the repository link and guide first-time Notion signup, personal workspace selection, connector authorization, resumable setup and first-use verification.
 
 ## 0.2 (existing baseline)
 

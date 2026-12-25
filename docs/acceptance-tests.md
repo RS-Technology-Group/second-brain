@@ -4,6 +4,12 @@ This is an instruction-based engine. There is no executable runtime test suite. 
 
 | Scenario | Expected result |
 |---|---|
+| First-time user provides only repository URL and setup request | Load required docs from same ref, ask language first, guide without a clone |
+| No Notion account | Present official sign-up and guide user; wait for confirmation, request no credentials or unrequested paid plan |
+| Existing personal Notion account | Confirm personal workspace/root, reuse approved objects, avoid shared workspaces by default |
+| Connector absent, wrong account or denied root | Pause, explain recovery, no unintended reads or writes |
+| Interrupted setup or missing linked-view capability | Discover completed objects, do not duplicate, guide manual completion and report pending items |
+| First-use check | Read config and query Tasks/Journal, confirm before recording first plan, verify actual outcome |
 | Existing Notion config, no storage section | Notion selected without onboarding or migration |
 | Portuguese legacy profile and data source keys | Correct canonical mapping; no rewrite of original config |
 | Conflicting write scopes, storage IDs or alias values | Stop and request clarification; deny rules win |
