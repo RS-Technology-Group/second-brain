@@ -1,6 +1,6 @@
 # Second Brain configuration (template)
 
-Copy this file to `config.md`, fill it in and keep it where only you can access it.
+Copy this file to a private Notion page or private `config.md` outside the repository, fill it in and keep it where only you can access it. Technical identifiers are canonical English; translate the values, not the keys. Existing Portuguese configurations are supported by the [configuration reference](../docs/configuration.md).
 This template is generic. Your personal data lives only in your own `config.md`.
 
 Fields marked (required) must be filled in for the engine to work.
@@ -86,6 +86,12 @@ Phrases that call each mode. The skill understands all of the ones listed, in an
   - section_name: (example) Daily wrap-up
 - weekly_review: (example) "weekly review"
 
+## storage
+
+- adapter: notion (supported; obsidian is planned and unavailable)
+
+For existing configurations without this section, explicit Notion capabilities or Notion data source identifiers continue to select Notion. Changing the adapter is not a data migration.
+
 ## capabilities
 
 Which tool serves each capability. Leave empty what you do not use.
@@ -93,6 +99,7 @@ Which tool serves each capability. Leave empty what you do not use.
 - projects: (example) notion
 - areas: (example) notion
 - resources: (example) notion
+- journal: (example) notion
 - calendar: (example) google_calendar
 - email: (example) gmail
 - knowledge: (example) notion

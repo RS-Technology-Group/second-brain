@@ -1,4 +1,26 @@
-# Personal data: never version or publish
-config/config.*.md
-config/config.md
-!config/config.template.md
+# Personal configuration and local data: never version or publish
+/config/*
+!/config/config.template.md
+/config.md
+/config.*.md
+/config-*/
+/private/
+/local/
+/exports/
+/backups/
+/vaults/
+/.obsidian/
+
+# Credentials and environment files (examples must contain placeholders only)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db

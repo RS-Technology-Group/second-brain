@@ -12,14 +12,16 @@ Everything that belongs to the person (name, life areas, routines, database IDs,
 
 1. Resolve the person's configuration source. A source explicitly supplied in the conversation or private assistant/project instructions takes precedence. Supported sources are a Notion page URL or ID and a local `config.md` file.
    - For a Notion source, fetch the full page body with the connected Notion tool. Read the configuration sections and preserve field names, including underscores in rendered Markdown. Use the page as the authoritative personal configuration.
-   - For a file source, read the named file. When no source is specified, look for `config.md` in the current project.
+   - For a file source, read the named file. When no source is specified, look for `config.md` or `config/config.md` in the current project. If both exist, ask which is authoritative. Never load another person's configuration or search personal directories to guess a source.
    - If a specified source cannot be accessed, explain the access problem and ask for a working link or connection. Do not silently switch sources or start onboarding. If no configuration exists or required fields are genuinely missing, run **Onboarding** mode (section 6) and stop there.
    - Keep personal configuration and its link in the person's private context. Never add them to the product repository.
-2. Follow `language`, `tone` and `style_rules` from the config in everything you write.
+2. Normalize technical configuration identifiers in memory using the [configuration reference](../docs/configuration.md). English keys are canonical; existing Portuguese aliases remain supported. Preserve user-facing values and the original source spelling when saving confirmed updates. If equivalent keys conflict (especially permissions, account or destination IDs), stop and ask; never expand permissions by inference. If the reference is unavailable, use the existing config only when the mappings are unambiguous. The conversation language is the fallback for missing `recording_language`.
+   Follow `language`, `tone` and `style_rules` from the config in everything you write.
    Write every record (task titles, Journal entries, notes, database and property names) in `recording_language`; if it is empty, use `language`. Talk to the person in `language`.
    Recognize the modes by the `commands` in the config, in any language listed, and use `section_name` when logging the plan and the debrief.
 3. Use tools by **capability**, not by product name. The `capabilities` table in the config says which tool serves each one (tasks, calendar, email, knowledge).
-4. Only write where `write_allowed` says so. Anything in `read_only` or `do_not_touch` stays untouched.
+4. Only write where `write_allowed` explicitly permits it. `do_not_touch` forbids both reads and writes; `read_only` forbids writes, taking precedence over `write_allowed`. Verify the selected account, workspace and destination before reading or writing. If scope is ambiguous, ask. These rules complement, never replace, connector or filesystem permissions. Never write to the engine repository during personal workflows.
+5. Resolve the storage adapter for the requested capability using the config. Notion is the only supported storage adapter in this version; an existing config with Notion IDs and capabilities remains supported without changes. Read [the Notion adapter](../adapters/notion/ADAPTER.md) when accessible. Obsidian is planned and must not be used for live storage operations. Never silently switch adapters. Calendar and email remain independent connected capabilities.
 
 ## 1. Golden rules (valid in every mode)
 
@@ -51,7 +53,7 @@ When: the person asks for the daily plan, "what do I have today", the start of t
    - Routines of the day
    - Overdue items
 6. Limit: at most 3 main fronts. If there are more, say what was left out and why.
-7. Log the plan in the day's entry of the Journal database (create it if it does not exist), in the Daily plan section, and fill in the Top 3 today property.
+7. After confirmation, log the plan in the day's Journal record through the selected supported adapter (create it if it does not exist), in the Daily plan section, and fill in Top 3 today.
 
 ## 3. Mode: Capture
 
@@ -88,7 +90,7 @@ When: end of the day (time from the config) or on request.
 4. **Top 3 for tomorrow:** propose three, based on due dates and tomorrow's calendar. The person confirms or swaps.
 5. **End-of-day conversation:** ask the `checkin.debrief` questions from the config (for example: a reflection on the day and how the person feels, any plan or idea to talk about, anything important to keep). Follow `checkin.debrief_format` (bullets, each starting with the emoji and label) and `checkin.debrief_tone` (warm, close, open questions, never a dry form or a clinical tone). Ask them in a single block. If the person gives something to keep that is an action, offer to create the task (after confirming). A "nothing", "no more" or equivalent counts for all of them. If the person answers only part, ask in one line just what is missing (they can answer little by little). Only close the debrief after the person says "you can close it" or an equivalent. Acknowledge the answer in one sentence, with no therapy and no diagnosis. Save what the person wants to keep in the Personal notes section of the day's Journal entry, in their own words; what is a plan becomes a task or a note in the right Area, after confirming.
 6. **Learning (optional, at most 2 questions):** ask only what helps improve the system. Examples: "this routine is always late, change the time?", "which Area does this type of task belong to?". Save to the profile only explicit answers. Fill in the Learning property whenever the person states a lesson or decides to change a routine, and at the weekly review.
-7. Log the debrief in the day's entry of the Journal database (`notion.journal_data_source` in the config): one page per day, titled YYYY-MM-DD, with the Date property filled in. If the day's entry does not exist, create it with the sections Daily plan and Daily wrap-up. Fill in the Daily wrap-up section (including Personal notes, if any) and the properties Top 3 tomorrow and Learning, in a short format.
+7. Log the debrief in the day's Journal record using the selected supported adapter: one record per day, titled YYYY-MM-DD, with the Date property filled in. If the day's entry does not exist, create it with the sections Daily plan and Daily wrap-up. Fill in the Daily wrap-up section (including Personal notes, if any) and the properties Top 3 tomorrow and Learning, in a short format.
 
 If the person does not answer, do not insist: close with what has already been decided.
 
@@ -116,16 +118,16 @@ Interview in short blocks (one question at a time, at most four per message):
 4. The life areas they want to track.
 5. Fixed routines of the day and the week.
 6. Time of the daily plan and of the debrief.
-7. Tools: which one they use for tasks, calendar, email and knowledge. Check which ones are connected.
+7. Tools: ask where they want their Second Brain records stored. Explain that Notion is supported now and Obsidian is planned, not yet available. For Notion, confirm the user's own account and authorized root page. Ask which tools they use for calendar and email, and check which are connected. If the user chooses an unsupported adapter, explain the limitation and stop before creating storage; do not silently pick Notion.
 8. Limits: what must never be read or changed.
 
-Then build the config from the template, show it to the person and only save it after their ok. Save it to the chosen source. For Notion, create a private page when requested or update the confirmed configuration page, preserving its other content. Never publish personal data to the product repository. Next, check whether the databases exist (Tasks, Projects, Areas, Resources, Journal). If they are missing, propose creating them with the schema in section 8, with names in the recording language, and create them only after confirmation.
+Then build the config from the template, show it to the person and only save it after their ok. Do not migrate or overwrite existing personal records as part of onboarding. Save it to the chosen source. For Notion, create a private page when requested or update the confirmed configuration page, preserving its other content. Never publish personal data to the product repository. Next, check whether the databases exist (Tasks, Projects, Areas, Resources, Journal). If they are missing, propose creating them with the schema in section 8, with names in the recording language, and create them only after confirmation.
 
 After the databases exist, propose creating the **Start here page** (section 8.1) and short descriptions for each database, and create them only after confirmation. Save the page id as `notion.start_here_page` in the config. If the person already has such a page, do not overwrite it: offer to add the missing parts.
 
 ## 7. Capabilities and adapters
 
-The engine thinks in capabilities. Each one is served by a tool chosen in the config.
+The engine thinks in capabilities. Each one is served by a tool chosen in the config. The [adapter contract](../docs/architecture.md) describes logical records and operations; storage-specific instructions live in `adapters/`. The following Notion reference remains available inline for existing installations that fetch only this skill. For operations requiring additional details, fetch the corresponding document from the same repository/ref or ask before proceeding.
 
 | Capability | Operations the engine uses |
 |---|---|
@@ -135,11 +137,12 @@ The engine thinks in capabilities. Each one is served by a tool chosen in the co
 | resources | list, create, search by tag |
 | calendar | list the events of a day |
 | email | search and read (read by default; sending only with confirmation) |
+| journal | find by date, create, update confirmed plan/wrap-up and learning |
 | knowledge | search and read pages |
 
 Notion adapter (reference): use Notion's search and fetch to locate databases, the data source query for lists, and page creation and update to write. Always read the database schema before writing, use the exact property names (or the `notion.property_map` from the config when the names differ), and never put a database ID where a data source ID is required.
 
-## 8. Minimum expected database schema (English defaults)
+## 8. Logical record schema (English defaults, mapped by the adapter)
 
 **Tasks:** Name, Status (To do, Doing, Waiting, Done), Due date, Entity (select, optional), Life area (select, optional), Project (relation), Hours (number, optional), Notes.
 
